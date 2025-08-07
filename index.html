@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nossa História de Amor - Erik & Maria</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Quicksand', sans-serif;
+      background: #000 url('https://ik.imagekit.io/6tbnmzvlz/acdd06498d7bbfca9ec951244b97f997.jpg?updatedAt=1754609013840') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      overflow-x: hidden;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* Sobreposição suave no fundo */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1.2s ease;
+    }
+
+    .section.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      color: #ff6b6b;
+      text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+    }
+
+    .section p.romantic {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      max-width: 80%;
+      margin: 15px auto;
+      color: #ffd700;
+      line-height: 1.8;
+    }
+
+    .section p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.2rem;
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    .section img {
+      width: 85%;
+      max-width: 500px;
+      border-radius: 12px;
+      margin-top: 25px;
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+      border: 3px solid #ff6b6b40;
+      opacity: 0;
+      transition: all 1.5s ease;
+    }
+
+    .section.active img {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Tela de Carregamento */
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://ik.imagekit.io/6tbnmzvlz/acdd06498d7bbfca9ec951244b97f997.jpg?updatedAt=1754609013840') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .loading::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: -1;
+    }
+
+    .loading h2 {
+      font-size: 2rem;
+      margin-top: 20px;
+      color: #ff6b6b;
+      font-family: 'Playfair Display', serif;
+      text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+    }
+
+    .loading p {
+      color: #ccc;
+      font-size: 1.1rem;
+    }
+
+    .progress-container {
+      width: 80%;
+      max-width: 400px;
+      height: 8px;
+      background: #111;
+      border-radius: 4px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+      border-radius: 4px;
+      transition: width 0.2s ease;
+      position: relative;
+    }
+
+    .progress-bar::after {
+      content: '❤️';
+      position: absolute;
+      right: 0;
+      top: -12px;
+      transform: translateX(50%);
+      font-size: 20px;
+    }
+
+    /* Botões */
+    .final-section {
+      flex-direction: column;
+      gap: 30px;
+      padding-bottom: 100px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(255, 107, 107, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #e55c5c;
+    }
+
+    .social-links {
+      font-size: 1.4rem;
+      margin-top: 10px;
+    }
+
+    .social-links a {
+      color: #ffd700;
+      text-decoration: underline;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .credits {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    .credits strong {
+      color: #ff6b6b;
+    }
+
+    .credits a {
+      color: #ff6b6b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tela de Carregamento -->
+  <div class="loading" id="loading">
+    <h2>Carregando...</h2>
+    <p>Preparando sua retrospectiva ❤️</p>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- Página Principal -->
+  <div class="container" id="scroller">
+
+    <div class="section active">
+      <h1>💘 Erik & Maria Luiza</h1>
+      <p class="romantic">Uma história escrita com olhares, beijos e promessas de futuro.</p>
+    </div>
+
+    <div class="section">
+      <h1>✨ Primeiro Encontro</h1>
+      <p>No antigo salão de vendas onde você trabalhava</p>
+      <p class="romantic">"Vamos com calma, eu quero fazer isso dar certo."</p>
+      <img src="https://ik.imagekit.io/6tbnmzvlz/0f69bf20c3845b8dcbbac8734c7873b4.jpg?updatedAt=1754608840011" alt="Primeiro Encontro">
+    </div>
+
+    <div class="section">
+      <h1>💋 Nosso Primeiro Beijo</h1>
+      <p>10 de Janeiro de 2023 • O momento que mudou tudo</p>
+      <p class="romantic">Foi no seu antigo local de trabalho. Ali eu soube que era você quem eu queria.</p>
+      <img src="https://ik.imagekit.io/6tbnmzvlz/69dfdfafd93e030f4f8d2fd85625d5aa.jpg?updatedAt=1754609013593" alt="Primeiro Beijo">
+    </div>
+
+    <div class="section">
+      <h1>🌴 Viagem dos Sonhos</h1>
+      <p>Abril de 2023 • Perfeito, mesmo com a timidez</p>
+      <p class="romantic">Você ainda se sentia com vergonha perto da minha família... mas foi perfeito esse dia contigo.</p>
+      <img src="https://ik.imagekit.io/6tbnmzvlz/230de407a9c930c6a106e851b6971581.jpg?updatedAt=1754609136130" alt="Viagem">
+    </div>
+
+    <div class="section">
+      <h1>🏡 Morando Juntos</h1>
+      <p>Outubro de 2022 • Nosso primeiro lar</p>
+      <p class="romantic">Até brigamos por causa da decoração, mas foi amor desde o primeiro dia.</p>
+      <img src="https://ik.imagekit.io/6tbnmzvlz/a6b10289e3b1966c2b00143d2c17e3a7.jpg?updatedAt=1754609013197" alt="Morando Juntos">
+    </div>
+
+    <div class="section">
+      <h1>🐾 Nosso Pet</h1>
+      <p>Maio de 2023 • Lulu entrou na nossa vida</p>
+      <p class="romantic">Ela virou a rainha da casa e nosso maior amor.</p>
+      <img src="https://ik.imagekit.io/6tbnmzvlz/02a52b7a30c4c9a3c8648cac9357b1aa.jpg?updatedAt=1754609013317" alt="Pet">
+    </div>
+
+    <div class="section">
+      <h1>👨‍👩‍👧 Momento com a Família</h1>
+      <p>Um dia especial ao lado das pessoas que amamos</p>
+      <p class="romantic">Foi emocionante ver nossas famílias se unindo como uma só.</p>
+      <img src="https://ik.imagekit.io/6tbnmzvlz/b1f41885da1ba0edef71753bf44fed00.jpg?updatedAt=1754609013510" alt="Família">
+    </div>
+
+    <div class="section">
+      <h1>🎵 Música do Nosso Coração</h1>
+      <p class="romantic">"Doce de Coco" – Jorge e Mateus</p>
+      <button class="btn" onclick="openMusic()">🎶 Ouvir no Spotify</button>
+    </div>
+
+    <div class="section final-section">
+      <h1>💌 Com amor, para sempre</h1>
+      <p>E a nossa história continua…<br>um dia de cada vez, cheio de amor.</p>
+
+      <!-- Instagram -->
+      <div class="social-links">
+        <p>Encontre-nos:</p>
+        <a href="https://instagram.com/faria__malu" target="_blank">@faria__malu</a> •
+        <a href="https://instagram.com/erikdelcompare" target="_blank">@erikdelcompare</a>
+      </div>
+
+      <!-- Botões -->
+      <div class="controls">
+        <button class="btn" onclick="shareOnWhatsApp()">💬 Compartilhar no WhatsApp</button>
+        <button class="btn" onclick="copyLink()">🔗 Copiar Link</button>
+      </div>
+
+      <!-- Créditos -->
+      <div class="credits">
+        <p>Criado e desenvolvido por <strong>Erik Del Compare</strong></p>
+        <p><a href="https://wa.me/65999104587" target="_blank">Adquira já</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Barra de carregamento com coração
+    const progressBar = document.getElementById('progressBar');
+    let width = 0;
+    const interval = setInterval(() => {
+      if (width >= 100) {
+        clearInterval(interval);
+        setTimeout(() => {
+          document.getElementById('loading').style.opacity = '0';
+          document.getElementById('loading').style.transition = 'opacity 1.5s';
+          setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+          }, 1500);
+        }, 500);
+      } else {
+        width += 1;
+        progressBar.style.width = width + '%';
+      }
+    }, 50);
+
+    // Animação ao rolar
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // Funções
+    function shareOnWhatsApp() {
+      const text = "Essa é a nossa história de amor ❤️ Veja como tudo começou entre Erik e Maria Luiza...";
+      const url = window.location.href;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)} ${encodeURIComponent(url)}`, '_blank');
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("✅ Link copiado com sucesso!");
+      }).catch(() => {
+        prompt('Copie o link:', window.location.href);
+      });
+    }
+
+    function openMusic() {
+      window.open('https://open.spotify.com/track/2NnSYdNhqye00il4nRB4tj?si=8T9T7WnDSDim6jLmNWnoeg', '_blank');
+    }
+  </script>
+
+</body>
+</html>
